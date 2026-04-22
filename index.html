@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>公車與火車查詢</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚍 公車轉乘查詢</h1>
+        <form method="POST">
+            <label for="city">選擇縣市：</label>
+            <select name="city" id="city" onchange="this.form.submit()">
+                <option value="">-- 請選擇 --</option>
+                {% for key, cfg in city_config.items() %}
+                    <option value="{{ key }}" {% if key == selected_city %}selected{% endif %}>
+                        {{ cfg.label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            {% if bus_routes %}
+                <label for="route_id">選擇公車路線：</label>
+                <select name="route_id" id="route_id">
+                    {% for route in bus_routes %}
+                        <option value="{{ route['RouteName']['Zh_tw'] }} ({{ route['RouteID'] }}) [{{ route['Direction'] }}]">
+                            {{ route['RouteName']['Zh_tw'] }}（{{ '去程' if route['Direction']==0 else '返程' }}）
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">查詢轉乘</button>
+            {% endif %}
+        </form>
+
+        {% if selected_route %}
+            <div class="results">
+                <div class="last-time-badge">🕐 公車末班時間：{{ last_time }}</div>
+
+                <!-- 台鐵 -->
+                <div class="section">
+                    <h2>🚆 台鐵可搭列車</h2>
+                    {% if tra_trains %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>出發時間</th>
+                                    <th>車種</th>
+                                    <th>車次</th>
+                                    <th>終點</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for train in tra_trains %}
+                                <tr>
+                                    <td>{{ train['DepartureTime'] }}</td>
+                                    <td>{{ train['TrainType'] }}</td>
+                                    <td>{{ train['TrainNo'] }}</td>
+                                    <td>{{ train['Destination'] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-result">❌ 沒有可搭乘的台鐵列車</p>
+                    {% endif %}
+                </div>
+
+                <!-- 高鐵（僅新竹、嘉義顯示） -->
+                {% if has_thsr %}
+                <div class="section">
+                    <h2>🚄 高鐵可搭列車</h2>
+                    {% if thsr_trains %}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>出發時間</th>
+                                    <th>車次</th>
+                                    <th>終點</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for train in thsr_trains %}
+                                <tr>
+                                    <td>{{ train['DepartureTime'] }}</td>
+                                    <td>{{ train['TrainNo'] }}</td>
+                                    <td>{{ train['Destination'] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="no-result">❌ 沒有可搭乘的高鐵列車</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

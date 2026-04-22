@@ -1,0 +1,162 @@
+/* 背景漸層波動動畫 */
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+    background-size: 400% 400%;
+    animation: gradientWave 12s ease infinite;
+}
+
+@keyframes gradientWave {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 容器 */
+.container {
+    max-width: 860px;
+    margin: 60px auto;
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 標題 */
+h1 {
+    text-align: center;
+    color: #003366;
+    font-size: 2.2em;
+    margin-bottom: 28px;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #004a99;
+    font-size: 1.3em;
+    margin: 0 0 12px;
+    border-left: 4px solid #007bff;
+    padding-left: 10px;
+}
+
+/* 表單元素 */
+label {
+    font-weight: bold;
+    display: block;
+    margin: 14px 0 5px;
+    color: #333;
+}
+
+select, button {
+    padding: 11px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    margin-bottom: 16px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #3399ff;
+    box-shadow: 0 0 6px rgba(51,153,255,0.4);
+}
+
+button {
+    background: linear-gradient(to right, #007bff, #00c6ff);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 18px rgba(0,123,255,0.3);
+}
+
+/* 末班時間標籤 */
+.last-time-badge {
+    display: inline-block;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    color: #856404;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 1em;
+}
+
+/* 各區塊 */
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8fbff;
+    border-radius: 14px;
+    border: 1px solid #dce8ff;
+}
+
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+thead {
+    background: linear-gradient(to right, #007bff, #00c6ff);
+    color: white;
+}
+
+thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background: #eef4ff;
+}
+
+tbody tr:hover {
+    background: #d6eaff;
+    transition: background 0.2s;
+}
+
+tbody td {
+    padding: 9px 14px;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* 無結果提示 */
+.no-result {
+    color: #999;
+    font-size: 0.95em;
+    margin: 8px 0 0;
+}
+
+/* 結果區進場動畫 */
+.results {
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeInResults 0.8s ease-in forwards;
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeInResults {
+    to { opacity: 1; }
+}
